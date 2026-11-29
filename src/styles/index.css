@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-ink: #05060a;
+  --color-char: #0d0f15;
+}
+
+html { scroll-behavior: smooth; background: #05060a; color: #e8eaf0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: #22d3ee; color: #000; }
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+
+.outline-text { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22); }
+
+/* Custom cursor only on fine pointers (added by Cursor.tsx) */
+.has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
+.has-cursor input, .has-cursor textarea, .has-cursor select { cursor: text; }
