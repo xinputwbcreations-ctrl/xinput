@@ -1,8 +1,9 @@
 import visvathaHome from "../assets/projects/visvatha-homepage.webp";
 import visvathaAbout from "../assets/projects/visvatha-about.webp";
 import visvathaContact from "../assets/projects/visvatha-contact.webp";
-import ajiiHome from "../assets/projects/ajii-mane-homepage.png";
-import ajiiBestsellers from "../assets/projects/ajii-mane-bestsellers.png";
+import ajiiHome from "../assets/projects/ajii-mane-homepage.webp";
+import ajiiIntro from "../assets/projects/ajii-mane-intro.webp";
+import ajiiBestsellers from "../assets/projects/ajii-mane-bestsellers.webp";
 
 import {
   Globe, ShoppingBag, Rocket, Briefcase, AppWindow, Wrench,
@@ -29,6 +30,13 @@ export const SERVICES: { title: string; text: string; tag: string; icon: LucideI
   { title: "Website Maintenance", text: "Updates, fixes, backups and performance checks so your site stays current.", tag: "Updates, backups, fixes", icon: Wrench, accent: "#a78bfa" },
 ];
 
+export type ProjectScreenshot = {
+  src: string;
+  title: string;
+  description: string;
+  alt: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -37,13 +45,7 @@ export type Project = {
   category?: string;
   status?: "Completed" | "In Development";
   href?: string;
-  image?: string;
-  imageAlt?: string;
-  imagePosition?: string;
-  secondaryImage?: string;
-  secondaryAlt?: string;
-  tertiaryImage?: string;
-  tertiaryAlt?: string;
+  screenshots: ProjectScreenshot[];
 };
 
 export const PROJECTS: Project[] = [
@@ -55,13 +57,26 @@ export const PROJECTS: Project[] = [
     summary: "Designed and developed a responsive website for Visvatha Learning Centre, a sensory-friendly learning space in Korattur, Chennai. The site introduces the centre and its individualised approach, presents its programs and admissions information, shares a glimpse of the learning environment, and gives families clear ways to make an enquiry or arrange a visit.",
     stack: ["React", "Vite"],
     href: "https://visvathaspecialschool.com/",
-    image: visvathaHome,
-    imageAlt: "Visvatha Learning Centre homepage with introduction and visit links",
-    imagePosition: "top",
-    secondaryImage: visvathaAbout,
-    secondaryAlt: "Visvatha Learning Centre About Us section describing its approach",
-    tertiaryImage: visvathaContact,
-    tertiaryAlt: "Visvatha Learning Centre contact section with enquiry form",
+    screenshots: [
+      {
+        src: visvathaHome,
+        title: "Homepage",
+        description: "Introduces the learning centre, its approach and the welcoming environment it offers to children and families.",
+        alt: "Visvatha Learning Centre homepage",
+      },
+      {
+        src: visvathaAbout,
+        title: "About the Centre",
+        description: "Explains the centre's philosophy, individualised learning approach and the people who support each child.",
+        alt: "Visvatha Learning Centre About Us page",
+      },
+      {
+        src: visvathaContact,
+        title: "Contact & Enquiries",
+        description: "Makes it easy for parents to find contact details, ask questions and send an enquiry.",
+        alt: "Visvatha Learning Centre contact and enquiry page",
+      },
+    ],
   },
   {
     id: "02",
@@ -70,11 +85,26 @@ export const PROJECTS: Project[] = [
     status: "In Development",
     summary: "Online store for Ajii Mane, a dehydrated and freeze-dried foods brand. Currently in development.",
     stack: ["React", "Vite"],
-    image: ajiiHome,
-    imageAlt: "Ajii Mane store homepage",
-    imagePosition: "top",
-    secondaryImage: ajiiBestsellers,
-    secondaryAlt: "Ajii Mane bestsellers section",
+    screenshots: [
+      {
+        src: ajiiHome,
+        title: "Homepage",
+        description: "Establishes the brand identity and introduces its dehydrated, powdered and freeze-dried food range.",
+        alt: "Ajii Mane e-commerce homepage",
+      },
+      {
+        src: ajiiIntro,
+        title: "Brand & Product Categories",
+        description: "Presents the brand's natural-food positioning and helps visitors explore the main product categories.",
+        alt: "Ajii Mane welcome section and product categories",
+      },
+      {
+        src: ajiiBestsellers,
+        title: "Bestsellers",
+        description: "Shows the product-card layout, sample product information and shopping actions.",
+        alt: "Ajii Mane bestsellers product section",
+      },
+    ],
   },
 ];
 
