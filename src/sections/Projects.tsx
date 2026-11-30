@@ -27,24 +27,25 @@ export default function Projects() {
             <article key={p.id} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
               <motion.div
                 className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}
-                initial={{ clipPath: "inset(0 100% 0 0)" }}
-                whileInView={{ clipPath: "inset(0 0% 0 0)" }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 1.1, ease: EASE }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.8, ease: EASE }}
               >
                 <motion.div
                   data-cursor
                   whileHover={{ scale: 1.02, rotateX: 2, rotateY: i % 2 ? 3 : -3 }}
                   transition={{ duration: 0.5, ease: EASE }}
                   style={{ transformPerspective: 1200 }}
-                  className="relative aspect-[16/10] overflow-hidden rounded-lg border border-white/10 bg-char"
+                  className="relative aspect-[4/3] min-h-[320px] overflow-hidden rounded-lg border border-white/10 bg-char md:min-h-[420px]"
                 >
                   {p.image ? (
                     <>
                       <img
                         src={p.image}
                         alt={p.imageAlt ?? p.title}
-                        loading="lazy"
+                        loading="eager"
+                        fetchPriority="high"
                         decoding="async"
                         draggable={false}
                         className="absolute inset-0 h-full w-full object-cover"

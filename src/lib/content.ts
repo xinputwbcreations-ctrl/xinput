@@ -1,6 +1,6 @@
-import visvathaHome from "../assets/projects/visvatha-homepage.png";
-import visvathaAbout from "../assets/projects/visvatha-about.png";
-import visvathaContact from "../assets/projects/visvatha-contact.png";
+import visvathaHome from "../assets/projects/visvatha-homepage.webp";
+import visvathaAbout from "../assets/projects/visvatha-about.webp";
+import visvathaContact from "../assets/projects/visvatha-contact.webp";
 import ajiiHome from "../assets/projects/ajii-mane-homepage.png";
 import ajiiBestsellers from "../assets/projects/ajii-mane-bestsellers.png";
 
