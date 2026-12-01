@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import Loader from "./components/Animations/Loader";
@@ -61,6 +62,7 @@ export default function App() {
         </Suspense>
       </main>
       <Footer />
+      <Analytics />
     </MotionConfig>
   );
 }
