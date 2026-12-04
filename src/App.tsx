@@ -8,8 +8,9 @@ import Footer from "./components/Footer/Footer";
 import Hero from "./sections/Hero";
 import Intro from "./sections/Intro";
 import AdminDashboard from "./sections/AdminDashboard";
+import ServiceLandingPage, { SERVICE_PAGES } from "./sections/ServiceLandingPage";
 
-// Below-the-fold sections load on demand to keep the first paint light.
+// Below-the-fold homepage sections load on demand.
 const Services = lazy(() => import("./sections/Services"));
 const Projects = lazy(() => import("./sections/Projects"));
 const Process = lazy(() => import("./sections/Process"));
@@ -19,16 +20,24 @@ const Contact = lazy(() => import("./sections/Contact"));
 export default function App() {
   const [ready, setReady] = useState(false);
   const [isAdminRoute, setIsAdminRoute] = useState(
-    () => window.location.hash === "#admin"
+    () => window.location.hash === "#admin",
+  );
+  const [currentPath, setCurrentPath] = useState(
+    () => window.location.pathname.replace(/\/+$/, "") || "/",
   );
 
   useEffect(() => {
     const syncRoute = () => {
       setIsAdminRoute(window.location.hash === "#admin");
+      setCurrentPath(window.location.pathname.replace(/\/+$/, "") || "/");
     };
 
     window.addEventListener("hashchange", syncRoute);
-    return () => window.removeEventListener("hashchange", syncRoute);
+    window.addEventListener("popstate", syncRoute);
+    return () => {
+      window.removeEventListener("hashchange", syncRoute);
+      window.removeEventListener("popstate", syncRoute);
+    };
   }, []);
 
   useEffect(() => {
@@ -42,25 +51,30 @@ export default function App() {
     return <AdminDashboard />;
   }
 
+  const servicePage = SERVICE_PAGES.find((page) => page.path === currentPath);
+
   return (
-    // reducedMotion="user" disables transform animations for people who ask for less motion
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {!ready && <Loader onDone={() => setReady(true)} />}
       </AnimatePresence>
       <Cursor />
       <Navbar />
-      <main>
-        <Hero />
-        <Intro />
-        <Suspense fallback={<div className="min-h-screen" />}>
-          <Services />
-          <Projects />
-          <Process />
-          <Why />
-          <Contact />
-        </Suspense>
-      </main>
+      {servicePage ? (
+        <ServiceLandingPage page={servicePage} />
+      ) : (
+        <main>
+          <Hero />
+          <Intro />
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Services />
+            <Projects />
+            <Process />
+            <Why />
+            <Contact />
+          </Suspense>
+        </main>
+      )}
       <Footer />
       <Analytics />
     </MotionConfig>
