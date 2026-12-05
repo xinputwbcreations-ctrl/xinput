@@ -9,6 +9,20 @@ export default function Services() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal><h2 className="font-display text-4xl font-bold tracking-tight md:text-6xl">What we build</h2></Reveal>
 
+        <Reveal>
+          <div className="mt-7 inline-flex flex-wrap items-center gap-x-3 gap-y-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-5 py-3">
+            <span className="text-sm font-medium text-white/65">
+              Website packages
+            </span>
+            <span className="font-display text-xl font-bold tracking-tight text-cyan-200 md:text-2xl">
+              starting at ₹4,999
+            </span>
+            <span className="text-xs text-white/45">
+              Final pricing depends on scope
+            </span>
+          </div>
+        </Reveal>
+
         <ul className="mt-16 border-t border-white/10">
           {SERVICES.map((s, i) => (
             <motion.li
